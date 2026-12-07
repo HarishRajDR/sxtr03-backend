@@ -58,6 +58,18 @@ TELEMETRY_KEYS = [
     "Time",
 ]
 
+# DRS value normalization
+DRS_MAPPING = {
+    0: "OFF",
+    1: "OFF",
+    2: "OFF",
+    3: "OFF",
+    8: "AVL",
+    10: "ON",
+    12: "ON",
+    14: "ON",
+}
+
 origins = [
     "http://sxtr03.harishraj.in",
     "http://localhost:3000",
@@ -180,11 +192,18 @@ def telemetry(parameters: Annotated[TelemetryParams, Query()]):
             .to_dict("records")
         )
 
+    # Driver 1
     driver1_details = loaded_session.get_driver(driver1)
+
     driver1_lap_data = loaded_session.laps.pick_drivers(driver1).pick_laps(driver1_lap)
+
     driver1_car_data = driver1_lap_data.get_car_data().add_distance()
+
     # Converting Boolean to int True -> 1 and False -> 0 for easy plotting
     driver1_car_data["Brake"] = driver1_car_data["Brake"].astype(int)
+
+    # Normalize DRS values
+    driver1_car_data["DRS"] = driver1_car_data["DRS"].map(DRS_MAPPING)
 
     driver1_telemetry = driver1_car_data[TELEMETRY_KEYS]
 
@@ -197,12 +216,18 @@ def telemetry(parameters: Annotated[TelemetryParams, Query()]):
 
     if driver2 is not None and driver2_lap is not None:
         driver2_details = loaded_session.get_driver(driver2)
+
         driver2_lap_data = loaded_session.laps.pick_drivers(driver2).pick_laps(
             driver2_lap
         )
+
         driver2_car_data = driver2_lap_data.get_car_data().add_distance()
+
         # Converting Boolean to int True -> 1 and False -> 0 for easy plotting
         driver2_car_data["Brake"] = driver2_car_data["Brake"].astype(int)
+
+        # Normalize DRS values
+        driver2_car_data["DRS"] = driver2_car_data["DRS"].map(DRS_MAPPING)
 
         driver2_telemetry = driver2_car_data[TELEMETRY_KEYS]
 
