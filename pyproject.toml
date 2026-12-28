@@ -1,6 +1,6 @@
 [project]
 name = "sxtr03-backend"
-version = "0.1.0"
+version = "0.1.0a1"
 description = "Backend for SXTR//03"
 readme = "README.md"
 authors = [
