@@ -71,7 +71,7 @@ DRS_MAPPING = {
 }
 
 origins = [
-    "http://sxtr03.harishraj.in",
+    "https://sxtr03.harishraj.in",
     "http://localhost:3000",
 ]
 
