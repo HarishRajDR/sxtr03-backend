@@ -182,7 +182,11 @@ def telemetry(parameters: Annotated[TelemetryParams, Query()]):
     driver2_lap = parameters.driver2Lap
 
     loaded_session = fastf1.get_session(year, round, session)
-    loaded_session.load()
+    loaded_session.load(
+        laps=True,
+        telemetry=True,
+        weather=False,
+    )
 
     circuit_info = loaded_session.get_circuit_info()
     circuit_data = []
