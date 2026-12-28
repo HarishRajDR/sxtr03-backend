@@ -1,4 +1,3 @@
-import os
 from datetime import datetime
 from typing import Annotated, Literal
 
@@ -12,8 +11,7 @@ from pydantic_core import PydanticCustomError
 
 load_dotenv()
 
-os.makedirs("/tmp/fastf1", exist_ok=True)
-fastf1.Cache.enable_cache("/tmp/fastf1")
+fastf1.Cache.set_disabled()
 
 DRIVERS_KEYS = [
     "DriverNumber",
